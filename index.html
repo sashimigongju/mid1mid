@@ -5,130 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동아(윤정미) 중1 5·6과 단어시험지</title>
 <style>
-  *{box-sizing:border-box}
-  :root{font-family:Arial,"Malgun Gothic","맑은 고딕",sans-serif;color:#111;background:#f3f4f6}
-  body{margin:0;background:#f3f4f6}
-  button,input,select{font:inherit}
-  .screen{max-width:1100px;margin:0 auto;padding:22px 18px}
-  .screen h1{margin:0 0 8px;font-size:24px}
-  .screen p{margin:6px 0;color:#4b5563}
-  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:14px;margin-top:16px}
-  .control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
-  .control select,.control input{height:38px;min-width:170px;border:1px solid #9ca3af;border-radius:6px;padding:6px 9px;background:#fff}
-  .control input{min-width:100px;width:100px;text-align:center}
-  #count[readonly]{background:#f3f4f6;color:#374151;cursor:not-allowed}
-  .btn{height:38px;border:0;border-radius:6px;padding:0 15px;cursor:pointer;font-weight:700;background:#1d4ed8;color:#fff}
-  .btn.secondary{background:#374151}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .status{min-height:24px;margin:10px 0;font-weight:700;color:#166534}
-  .error{color:#b91c1c!important}
-  .hint{font-size:13px;color:#4b5563}
-  .print-area{display:block;width:100%;padding:4px 0 40px}
-  .page-container{width:100%}
-  .print-page{position:relative;width:210mm;min-height:297mm;margin:12mm auto;background:#fff;padding:6mm 7mm;box-shadow:0 2px 10px rgba(0,0,0,.12);break-after:page;page-break-after:always}
-  .print-page:last-child{break-after:auto;page-break-after:auto}
-  .sheet-header{position:relative;border-bottom:1px solid #777;padding-bottom:2mm;margin-bottom:3mm;min-height:15mm}
-  .sheet-title{font-size:13pt;font-weight:800;letter-spacing:.01em;line-height:1.1;padding-right:62mm;white-space:nowrap}
-  .sheet-subtitle{font-size:7.5pt;color:#444;margin-top:1mm;line-height:1.15}
-  .student-info{position:absolute;right:0;top:0;display:flex;gap:3mm;align-items:center;font-size:7.5pt;white-space:nowrap}
-  .student-info label{display:flex;align-items:center;gap:1mm}
-  .student-info input{width:25mm;height:6mm;border:1px solid #777;border-radius:1mm;padding:.7mm 1.2mm;background:#fff}
-  .question-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7mm;align-items:start}
-  .question-grid:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #777;transform:translateX(-3.5mm);pointer-events:none}
-  .q-column{min-width:0}
-  .q-row{display:grid;grid-template-columns:7mm minmax(0,1fr) 27mm;min-height:12mm;border:1px solid #777;border-bottom:0;align-items:stretch;background:#fff;break-inside:avoid;page-break-inside:avoid}
-  .q-column .q-row:last-child{border-bottom:1px solid #777}
-  .q-no{display:flex;align-items:center;justify-content:center;border-right:1px solid #777;font-size:8.5pt;font-weight:700;padding:1mm .5mm}
-  .q-prompt{display:flex;align-items:center;padding:1.1mm 1.4mm;font-size:8.4pt;line-height:1.18;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
-  .q-answer-space{border-left:1px solid #777;background:#fff}
-  .answer-page .q-row{grid-template-columns:7mm minmax(0,1fr);min-height:10mm}
-  .answer-page .q-prompt{font-size:9pt;font-weight:700;line-height:1.15}
-  .page-note{font-size:7pt;color:#555;margin-top:3mm;text-align:right}
-  .empty{padding:20mm;text-align:center;color:#6b7280;border:1px dashed #9ca3af;margin:12mm auto;max-width:210mm;background:#fff}
-  @page{size:A4 portrait;margin:0}
-  @media screen{
-    .print-area{overflow-x:hidden}
-    .print-page{width:min(210mm,calc(100vw - 24px));min-height:0;height:auto;margin:12px auto;padding:14px;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.12);overflow:visible}
+*{box-sizing:border-box}
+:root{font-family:Arial,"Malgun Gothic","맑은 고딕",sans-serif;color:#111;background:#f3f4f6}
+body{margin:0;background:#f3f4f6}
+button,input,select{font:inherit}
+.screen{max-width:1100px;margin:0 auto;padding:22px 18px}
+.screen h1{margin:0 0 8px;font-size:24px}
+.screen p{margin:6px 0;color:#4b5563}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:14px;margin-top:16px}
+.control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.control select,.control input{height:38px;min-width:170px;border:1px solid #9ca3af;border-radius:6px;padding:6px 9px;background:#fff}
+.control input{min-width:100px;width:100px;text-align:center}
+#count[readonly]{background:#f3f4f6;color:#374151;cursor:not-allowed}
+.btn{height:38px;border:0;border-radius:6px;padding:0 15px;cursor:pointer;font-weight:700;background:#1d4ed8;color:#fff}
+.btn.secondary{background:#374151}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:24px;margin:10px 0;font-weight:700;color:#166534}
+.error{color:#b91c1c!important}
+.hint{font-size:13px;color:#4b5563}
+.print-area{display:block;width:100%;padding:4px 0 40px}
+.page-container{width:100%}
+.print-page{position:relative;width:210mm;min-height:297mm;margin:12mm auto;background:#fff;padding:6mm 7mm;box-shadow:0 2px 10px rgba(0,0,0,.12);break-after:page;page-break-after:always}
+.print-page:last-child{break-after:auto;page-break-after:auto}
+.sheet-header{position:relative;border-bottom:1px solid #777;padding-bottom:2mm;margin-bottom:3mm;min-height:15mm}
+.sheet-title{font-size:13pt;font-weight:800;letter-spacing:.01em;line-height:1.1;padding-right:62mm;white-space:nowrap}
+.sheet-subtitle{font-size:7.5pt;color:#444;margin-top:1mm;line-height:1.15}
+.student-info{position:absolute;right:0;top:0;display:flex;gap:3mm;align-items:center;font-size:7.5pt;white-space:nowrap}
+.student-info label{display:flex;align-items:center;gap:1mm}
+.student-info input{width:25mm;height:6mm;border:1px solid #777;border-radius:1mm;padding:.7mm 1.2mm;background:#fff}
+.question-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7mm;align-items:start}
+.question-grid:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #777;transform:translateX(-3.5mm);pointer-events:none}
+.q-column{min-width:0}
+.q-row{display:grid;grid-template-columns:6mm minmax(0,1fr) 22mm;min-height:9.6mm;border:1px solid #777;border-bottom:0;align-items:stretch;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.q-column .q-row:last-child{border-bottom:1px solid #777}
+.q-no{display:flex;align-items:center;justify-content:center;border-right:1px solid #777;font-size:7.6pt;font-weight:700;padding:1mm .5mm}
+.q-prompt{display:flex;align-items:center;padding:1mm 1.2mm;font-size:7.5pt;line-height:1.12;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.q-answer-space{border-left:1px solid #777;background:#fff}
+.answer-page .q-row{grid-template-columns:6mm minmax(0,1fr);min-height:8.6mm}
+.answer-page .q-prompt{font-size:8pt;font-weight:700;line-height:1.1}
+.page-note{font-size:7pt;color:#555;margin-top:3mm;text-align:right}
+.empty{padding:20mm;text-align:center;color:#6b7280;border:1px dashed #9ca3af;margin:12mm auto;max-width:210mm;background:#fff}
+@page{size:A4 portrait;margin:0}
+@media screen{
+.print-area{overflow-x:hidden}
+.print-page{width:min(210mm,calc(100vw - 24px));min-height:0;height:auto;margin:12px auto;padding:14px;transform:none!important;box-shadow:0 2px 10px rgba(0,0,0,.12);overflow:visible}
   }
-  @media screen and (max-width:900px){
-    .screen h1{font-size:20px}
-    .print-page{width:calc(100vw - 24px);padding:12px}
-    .question-grid{grid-template-columns:1fr}
-    .question-grid:after{display:none}
-    .q-row{grid-template-columns:34px minmax(0,1fr) 82px;min-height:42px}
-    .q-no{font-size:10pt}
-    .q-prompt{font-size:10pt;line-height:1.3}
-    .answer-page .q-row{grid-template-columns:34px minmax(0,1fr);min-height:38px}
-    .answer-page .q-prompt{font-size:10pt}
+@media screen and (max-width:900px){
+.screen h1{font-size:20px}
+.print-page{width:calc(100vw - 24px);padding:12px}
+.question-grid{grid-template-columns:1fr}
+.question-grid:after{display:none}
+.q-row{grid-template-columns:34px minmax(0,1fr) 82px;min-height:42px}
+.q-no{font-size:10pt}
+.q-prompt{font-size:10pt;line-height:1.3}
+.answer-page .q-row{grid-template-columns:34px minmax(0,1fr);min-height:38px}
+.answer-page .q-prompt{font-size:10pt}
   }
-  @media screen and (max-width:620px){
-    .controls{display:block}
-    .control{margin-bottom:10px}
-    .control select,.control input{width:100%}
-    .btn{width:100%;margin-top:8px}
-    .sheet-title{font-size:11pt;padding-right:0;white-space:normal}
-    .student-info{position:static;margin-top:3mm;font-size:8pt}
-    .sheet-header{min-height:0}
+@media screen and (max-width:620px){
+.controls{display:block}
+.control{margin-bottom:10px}
+.control select,.control input{width:100%}
+.btn{width:100%;margin-top:8px}
+.sheet-title{font-size:11pt;padding-right:0;white-space:normal}
+.student-info{position:static;margin-top:3mm;font-size:8pt}
+.sheet-header{min-height:0}
   }
-  @media print{
-    body{background:#fff}
-    .screen{display:none!important}
-    .print-area{padding:0}
-    .print-page{width:210mm;min-height:297mm;height:auto;margin:0;padding:6mm 7mm;transform:none!important;box-shadow:none;overflow:visible}
-    .student-info input{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media print{
+body{background:#fff}
+.screen{display:none!important}
+.print-area{padding:0}
+.print-page{width:210mm;min-height:297mm;height:auto;margin:0;padding:6mm 7mm;transform:none!important;box-shadow:none;overflow:visible}
+.student-info input{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   }
 </style>
 </head>
 <body>
 <section class="screen">
-  <h1>동아(윤정미) <strong>중1</strong> 5·6과 단어시험지</h1>
-  <p>교과서 어휘는 <strong>영어 → 한국어 뜻</strong> 또는 반대 방향으로, 영영풀이는 <strong>영영풀이 → 영어 단어</strong>로 출제됩니다.</p>
-  <div class="controls">
-    <label class="control">과 선택
-      <select id="lesson" onchange="window.updateLimit()">
-        <option value="5">5과</option>
-        <option value="6">6과</option>
-        <option value="all">5·6과 전체</option>
-      </select>
-    </label>
-    <label class="control">출제 범위
-      <select id="pool" onchange="window.updateLimit()">
-        <option value="all">1+3 전체</option>
-        <option value="vocab">1. 교과서 어휘 목록</option>
-        <option value="defs">3. 필수 단어 영영풀이</option>
-      </select>
-    </label>
-    <label class="control">교과서 어휘 방향
-      <select id="direction" onchange="window.updateLimit()">
-        <option value="en-ko">영어 → 한국어 뜻</option>
-        <option value="ko-en">한국어 뜻 → 영어</option>
-      </select>
-    </label>
-    <label class="control">출제 방식
-      <select id="mode">
-        <option value="sequential">자료 순서대로</option>
-        <option value="random">랜덤</option>
-      </select>
-    </label>
-    <label class="control">출제 문항
-      <input id="count" type="text" value="50문항" readonly aria-label="고정 출제 문항 수">
-    </label>
-    <button class="btn" type="button" onclick="window.generateExam()">시험지 만들기</button>
-    <button class="btn secondary" id="printBtn" type="button" onclick="window.printAll()" disabled>시험지 + 정답지 인쇄</button>
-    <button class="btn secondary" type="button" onclick="window.resetExam()">초기화</button>
-  </div>
-  <div id="status" class="status" aria-live="polite">준비 중입니다.</div>
-  <p class="hint">출제 문항은 50개로 고정됩니다. 잘림 방지를 위해 시험지와 정답지는 25문항씩 A4 두 장으로 나뉘어 표시·인쇄됩니다. 영영풀이만 선택했을 때 50개가 안 되는 과는 1+3 전체를 선택해 주세요.</p>
+<h1>동아(윤정미) <strong>중1</strong> 5·6과 단어시험지</h1>
+<p>교과서 어휘는 <strong>영어 → 한국어 뜻</strong> 또는 반대 방향으로, 영영풀이는 <strong>영영풀이 → 영어 단어</strong>로 출제됩니다.</p>
+<div class="controls">
+<label class="control">과 선택
+<select id="lesson" onchange="window.updateLimit()">
+<option value="5">5과</option>
+<option value="6">6과</option>
+<option value="all">5·6과 전체</option>
+</select>
+</label>
+<label class="control">출제 범위
+<select id="pool" onchange="window.updateLimit()">
+<option value="all">1+3 전체</option>
+<option value="vocab">1. 교과서 어휘 목록</option>
+<option value="defs">3. 필수 단어 영영풀이</option>
+</select>
+</label>
+<label class="control">교과서 어휘 방향
+<select id="direction" onchange="window.updateLimit()">
+<option value="en-ko">영어 → 한국어 뜻</option>
+<option value="ko-en">한국어 뜻 → 영어</option>
+</select>
+</label>
+<label class="control">출제 방식
+<select id="mode">
+<option value="sequential">자료 순서대로</option>
+<option value="random">랜덤</option>
+</select>
+</label>
+<label class="control">출제 문항
+<input id="count" type="text" value="50문항" readonly aria-label="고정 출제 문항 수">
+</label>
+<button class="btn" type="button" onclick="window.generateExam()">시험지 만들기</button>
+<button class="btn secondary" id="printBtn" type="button" onclick="window.printAll()" disabled>시험지 + 정답지 인쇄</button>
+<button class="btn secondary" type="button" onclick="window.resetExam()">초기화</button>
+</div>
+<div id="status" class="status" aria-live="polite">준비 중입니다.</div>
+<p class="hint">출제 문항은 50개로 고정됩니다. 시험지와 정답지는 각각 A4 1장에 표시·인쇄됩니다. 영영풀이만 선택했을 때 50개가 안 되는 과는 1+3 전체를 선택해 주세요.</p>
 </section>
 <section id="printArea" class="print-area">
-  <div id="examPage" class="page-container"><div class="empty">시험지를 만들면 이곳에 시험지가 표시됩니다.</div></div>
-  <div id="answerPage" class="page-container answer-page"><div class="empty">시험지를 만들면 이곳에 정답지가 표시됩니다.</div></div>
+<div id="examPage" class="page-container"><div class="empty">시험지를 만들면 이곳에 시험지가 표시됩니다.</div></div>
+<div id="answerPage" class="page-container answer-page"><div class="empty">시험지를 만들면 이곳에 정답지가 표시됩니다.</div></div>
 </section>
 <script>
 (function(){
-  window.onerror=function(message,source,line,col){
-    var box=document.getElementById("status");
-    if(box){box.textContent="오류가 발생했습니다: "+message+" (줄 "+line+")";box.className="status error";}
+window.onerror=function(message,source,line,col){
+var box=document.getElementById("status");
+if(box){box.textContent="오류가 발생했습니다: "+message+" (줄 "+line+")";box.className="status error";}
   };
 })();
 </script>
@@ -362,215 +362,215 @@ in return|as a response, exchange, or reward for something|본문`;
 var FIXED_COUNT=50;
 
 function parseRows(raw,kind,lesson){
-  return raw.trim().split(/\r?\n/).filter(function(line){return line.trim()!=="";}).map(function(line,index){
-    var p=line.split("|");
-    return {
-      id:String(lesson)+"-"+kind+"-"+index,
-      lesson:String(lesson),
-      kind:kind,
-      word:(p[0]||"").trim(),
-      prompt:(p[1]||"").trim(),
-      group:(p[2]||"").trim()
+return raw.trim().split(/\r?\n/).filter(function(line){return line.trim()!=="";}).map(function(line,index){
+var p=line.split("|");
+return {
+id:String(lesson)+"-"+kind+"-"+index,
+lesson:String(lesson),
+kind:kind,
+word:(p[0]||"").trim(),
+prompt:(p[1]||"").trim(),
+group:(p[2]||"").trim()
     };
   });
 }
 
 var DATA={
-  "5":{
-    vocab:parseRows(VOCAB5_RAW,"vocab",5),
-    defs:parseRows(DEFS5_RAW,"defs",5)
+"5":{
+vocab:parseRows(VOCAB5_RAW,"vocab",5),
+defs:parseRows(DEFS5_RAW,"defs",5)
   },
-  "6":{
-    vocab:parseRows(VOCAB6_RAW,"vocab",6),
-    defs:parseRows(DEFS6_RAW,"defs",6)
+"6":{
+vocab:parseRows(VOCAB6_RAW,"vocab",6),
+defs:parseRows(DEFS6_RAW,"defs",6)
   }
 };
 var CURRENT=[];
 
 function esc(value){
-  return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 
 function selectedLessons(){
-  var value=document.getElementById("lesson").value;
-  return value==="all"?["5","6"]:[value];
+var value=document.getElementById("lesson").value;
+return value==="all"?["5","6"]:[value];
 }
 
 function adaptItems(rows,direction){
-  return rows.map(function(item){
-    var isVocab=item.kind==="vocab";
-    var prompt=isVocab?(direction==="ko-en"?item.prompt:item.word):item.prompt;
-    var answer=isVocab?(direction==="ko-en"?item.word:item.prompt):item.word;
-    return {
-      id:item.id,
-      lesson:item.lesson,
-      kind:item.kind,
-      word:item.word,
-      prompt:prompt,
-      answer:answer,
-      group:item.group
+return rows.map(function(item){
+var isVocab=item.kind==="vocab";
+var prompt=isVocab?(direction==="ko-en"?item.prompt:item.word):item.prompt;
+var answer=isVocab?(direction==="ko-en"?item.word:item.prompt):item.word;
+return {
+id:item.id,
+lesson:item.lesson,
+kind:item.kind,
+word:item.word,
+prompt:prompt,
+answer:answer,
+group:item.group
     };
   });
 }
 
 function poolItems(){
-  var pool=document.getElementById("pool").value;
-  var direction=document.getElementById("direction").value;
-  var result=[];
-  selectedLessons().forEach(function(lesson){
-    var data=DATA[lesson];
-    if(!data)return;
-    if(pool!=="defs")result=result.concat(adaptItems(data.vocab,direction));
-    if(pool!=="vocab")result=result.concat(adaptItems(data.defs,direction));
+var pool=document.getElementById("pool").value;
+var direction=document.getElementById("direction").value;
+var result=[];
+selectedLessons().forEach(function(lesson){
+var data=DATA[lesson];
+if(!data)return;
+if(pool!=="defs")result=result.concat(adaptItems(data.vocab,direction));
+if(pool!=="vocab")result=result.concat(adaptItems(data.defs,direction));
   });
-  return result;
+return result;
 }
 
 function updatePoolLabels(){
-  var lessons=selectedLessons();
-  var vocabCount=0;
-  var defsCount=0;
-  lessons.forEach(function(lesson){
-    vocabCount+=DATA[lesson].vocab.length;
-    defsCount+=DATA[lesson].defs.length;
+var lessons=selectedLessons();
+var vocabCount=0;
+var defsCount=0;
+lessons.forEach(function(lesson){
+vocabCount+=DATA[lesson].vocab.length;
+defsCount+=DATA[lesson].defs.length;
   });
-  var options=document.getElementById("pool").options;
-  options[0].textContent="1+3 전체 ("+(vocabCount+defsCount)+"개)";
-  options[1].textContent="1. 교과서 어휘 목록 ("+vocabCount+"개)";
-  options[2].textContent="3. 필수 단어 영영풀이 ("+defsCount+"개)";
+var options=document.getElementById("pool").options;
+options[0].textContent="1+3 전체 ("+(vocabCount+defsCount)+"개)";
+options[1].textContent="1. 교과서 어휘 목록 ("+vocabCount+"개)";
+options[2].textContent="3. 필수 단어 영영풀이 ("+defsCount+"개)";
 }
 
 function updateLimit(){
-  updatePoolLabels();
-  var list=poolItems();
-  var input=document.getElementById("count");
-  if(input)input.value=FIXED_COUNT+"문항";
-  var status=document.getElementById("status");
-  if(list.length<FIXED_COUNT){
-    status.className="status error";
-    status.textContent="현재 범위는 "+list.length+"개라 50문항을 만들 수 없습니다. 1+3 전체 또는 다른 과를 선택하세요.";
+updatePoolLabels();
+var list=poolItems();
+var input=document.getElementById("count");
+if(input)input.value=FIXED_COUNT+"문항";
+var status=document.getElementById("status");
+if(list.length<FIXED_COUNT){
+status.className="status error";
+status.textContent="현재 범위는 "+list.length+"개라 50문항을 만들 수 없습니다. 1+3 전체 또는 다른 과를 선택하세요.";
   }else{
-    status.className="status";
-    status.textContent="현재 범위 "+list.length+"개 중 50문항 고정 출제";
+status.className="status";
+status.textContent="현재 범위 "+list.length+"개 중 50문항 고정 출제";
   }
 }
 
 function shuffle(items){
-  var a=items.slice();
-  for(var i=a.length-1;i>0;i--){
-    var j=Math.floor(Math.random()*(i+1));
-    var t=a[i];a[i]=a[j];a[j]=t;
+var a=items.slice();
+for(var i=a.length-1;i>0;i--){
+var j=Math.floor(Math.random()*(i+1));
+var t=a[i];a[i]=a[j];a[j]=t;
   }
-  return a;
+return a;
 }
 
 function splitColumns(items){
-  var middle=Math.ceil(items.length/2);
-  return [items.slice(0,middle),items.slice(middle)];
+var middle=Math.ceil(items.length/2);
+return [items.slice(0,middle),items.slice(middle)];
 }
 
 function makeRows(items,answerMode){
-  if(!items.length)return '<div class="empty">출제할 자료가 없습니다.</div>';
-  var html="";
-  items.forEach(function(item,index){
-    var number=item.number||index+1;
-    if(answerMode){
-      html+='<div class="q-row"><div class="q-no">'+number+'</div><div class="q-prompt">'+esc(item.answer)+'</div></div>';
+if(!items.length)return '<div class="empty">출제할 자료가 없습니다.</div>';
+var html="";
+items.forEach(function(item,index){
+var number=item.number||index+1;
+if(answerMode){
+html+='<div class="q-row"><div class="q-no">'+number+'</div><div class="q-prompt">'+esc(item.answer)+'</div></div>';
     }else{
-      html+='<div class="q-row"><div class="q-no">'+number+'</div><div class="q-prompt">'+esc(item.prompt)+'</div><div class="q-answer-space" aria-label="답안 공간"></div></div>';
+html+='<div class="q-row"><div class="q-no">'+number+'</div><div class="q-prompt">'+esc(item.prompt)+'</div><div class="q-answer-space" aria-label="답안 공간"></div></div>';
     }
   });
-  return html;
+return html;
 }
 
 function renderPage(targetId,title,subtitle,items,answerMode,lessonText){
-  var target=document.getElementById(targetId);
-  target.className=answerMode?"page-container answer-page":"page-container";
-  target.innerHTML="";
-  if(!items||!items.length){
-    target.innerHTML='<div class="empty">출제할 자료가 없습니다.</div>';
-    return;
+var target=document.getElementById(targetId);
+target.className=answerMode?"page-container answer-page":"page-container";
+target.innerHTML="";
+if(!items||!items.length){
+target.innerHTML='<div class="empty">출제할 자료가 없습니다.</div>';
+return;
   }
 
-  var PAGE_SIZE=25;
-  var totalPages=Math.ceil(items.length/PAGE_SIZE);
-  for(var start=0;start<items.length;start+=PAGE_SIZE){
-    var pageItems=items.slice(start,start+PAGE_SIZE);
-    var cols=splitColumns(pageItems);
-    var pageNumber=Math.floor(start/PAGE_SIZE)+1;
-    var info=answerMode?"":'<div class="student-info"><label>이름 <input type="text" aria-label="이름"></label><label>날짜 <input type="text" aria-label="날짜"></label></div>';
-    var page=document.createElement("div");
-    page.className="print-page";
-    page.innerHTML=
-      '<div class="sheet-header">'+
-        '<div class="sheet-title">'+esc(title)+'</div>'+
-        '<div class="sheet-subtitle">'+esc(subtitle)+'</div>'+info+
-      '</div>'+ 
-      '<div class="question-grid">'+
-        '<div class="q-column">'+makeRows(cols[0],answerMode)+'</div>'+ 
-        '<div class="q-column">'+makeRows(cols[1],answerMode)+'</div>'+ 
-      '</div>'+ 
-      '<div class="page-note">동아(윤정미) 중1 '+esc(lessonText||"")+' · '+pageNumber+' / '+totalPages+'</div>';
-    target.appendChild(page);
+var PAGE_SIZE=50;
+var totalPages=Math.ceil(items.length/PAGE_SIZE);
+for(var start=0;start<items.length;start+=PAGE_SIZE){
+var pageItems=items.slice(start,start+PAGE_SIZE);
+var cols=splitColumns(pageItems);
+var pageNumber=Math.floor(start/PAGE_SIZE)+1;
+var info=answerMode?"":'<div class="student-info"><label>이름 <input type="text" aria-label="이름"></label><label>날짜 <input type="text" aria-label="날짜"></label></div>';
+var page=document.createElement("div");
+page.className="print-page";
+page.innerHTML=
+'<div class="sheet-header">'+
+'<div class="sheet-title">'+esc(title)+'</div>'+
+'<div class="sheet-subtitle">'+esc(subtitle)+'</div>'+info+
+'</div>'+
+'<div class="question-grid">'+
+'<div class="q-column">'+makeRows(cols[0],answerMode)+'</div>'+
+'<div class="q-column">'+makeRows(cols[1],answerMode)+'</div>'+
+'</div>'+
+'<div class="page-note">동아(윤정미) 중1 '+esc(lessonText||"")+' · '+pageNumber+' / '+totalPages+'</div>';
+target.appendChild(page);
   }
 }
 
 function generateExam(){
-  try{
-    var list=poolItems();
-    var mode=document.getElementById("mode").value;
-    var status=document.getElementById("status");
-    var printButton=document.getElementById("printBtn");
+try{
+var list=poolItems();
+var mode=document.getElementById("mode").value;
+var status=document.getElementById("status");
+var printButton=document.getElementById("printBtn");
 
-    if(list.length<FIXED_COUNT){
-      CURRENT=[];
-      document.getElementById("examPage").innerHTML='<div class="empty">선택한 범위의 단어가 50개보다 적습니다.</div>';
-      document.getElementById("answerPage").innerHTML='<div class="empty">50문항을 만들 수 있는 범위를 선택하세요.</div>';
-      printButton.disabled=true;
-      status.className="status error";
-      status.textContent="현재 범위는 "+list.length+"개라 50문항을 만들 수 없습니다.";
-      return;
+if(list.length<FIXED_COUNT){
+CURRENT=[];
+document.getElementById("examPage").innerHTML='<div class="empty">선택한 범위의 단어가 50개보다 적습니다.</div>';
+document.getElementById("answerPage").innerHTML='<div class="empty">50문항을 만들 수 있는 범위를 선택하세요.</div>';
+printButton.disabled=true;
+status.className="status error";
+status.textContent="현재 범위는 "+list.length+"개라 50문항을 만들 수 없습니다.";
+return;
     }
 
-    var chosen=mode==="random"?shuffle(list).slice(0,FIXED_COUNT):list.slice(0,FIXED_COUNT);
-    CURRENT=chosen.map(function(item,index){
-      var copy={};
-      for(var key in item)copy[key]=item[key];
-      copy.number=index+1;
-      return copy;
+var chosen=mode==="random"?shuffle(list).slice(0,FIXED_COUNT):list.slice(0,FIXED_COUNT);
+CURRENT=chosen.map(function(item,index){
+var copy={};
+for(var key in item)copy[key]=item[key];
+copy.number=index+1;
+return copy;
     });
 
-    var lessonValue=document.getElementById("lesson").value;
-    var lessonText=lessonValue==="all"?"5·6과":lessonValue+"과";
-    var poolSelect=document.getElementById("pool");
-    var poolText=poolSelect.options[poolSelect.selectedIndex].text;
+var lessonValue=document.getElementById("lesson").value;
+var lessonText=lessonValue==="all"?"5·6과":lessonValue+"과";
+var poolSelect=document.getElementById("pool");
+var poolText=poolSelect.options[poolSelect.selectedIndex].text;
 
-    document.title="동아(윤정미) 중1 "+lessonText+" 단어시험지";
-    renderPage("examPage","동아(윤정미) 중1 "+lessonText+" 단어시험지",poolText+" · 문제",CURRENT,false,lessonText);
-    renderPage("answerPage","동아(윤정미) 중1 "+lessonText+" 정답지","시험지와 같은 순서",CURRENT,true,lessonText);
+document.title="동아(윤정미) 중1 "+lessonText+" 단어시험지";
+renderPage("examPage","동아(윤정미) 중1 "+lessonText+" 단어시험지",poolText+" · 문제",CURRENT,false,lessonText);
+renderPage("answerPage","동아(윤정미) 중1 "+lessonText+" 정답지","시험지와 같은 순서",CURRENT,true,lessonText);
 
-    printButton.disabled=false;
-    status.className="status";
-    status.textContent=lessonText+" 시험지와 정답지가 생성되었습니다. 50문항 · 25문항씩 2장";
+printButton.disabled=false;
+status.className="status";
+status.textContent=lessonText+" 시험지와 정답지가 생성되었습니다. 50문항 · A4 1장씩";
   }catch(error){
-    var statusBox=document.getElementById("status");
-    statusBox.className="status error";
-    statusBox.textContent="생성 오류: "+error.message;
+var statusBox=document.getElementById("status");
+statusBox.className="status error";
+statusBox.textContent="생성 오류: "+error.message;
   }
 }
 
 function printAll(){
-  if(CURRENT.length!==FIXED_COUNT)generateExam();
-  if(CURRENT.length===FIXED_COUNT)window.print();
+if(CURRENT.length!==FIXED_COUNT)generateExam();
+if(CURRENT.length===FIXED_COUNT)window.print();
 }
 
 function resetExam(){
-  document.getElementById("lesson").value="5";
-  document.getElementById("pool").value="all";
-  document.getElementById("direction").value="en-ko";
-  document.getElementById("mode").value="sequential";
-  updateLimit();
-  generateExam();
+document.getElementById("lesson").value="5";
+document.getElementById("pool").value="all";
+document.getElementById("direction").value="en-ko";
+document.getElementById("mode").value="sequential";
+updateLimit();
+generateExam();
 }
 
 window.updateLimit=updateLimit;
@@ -578,8 +578,8 @@ window.generateExam=generateExam;
 window.printAll=printAll;
 window.resetExam=resetExam;
 window.addEventListener("DOMContentLoaded",function(){
-  updateLimit();
-  generateExam();
+updateLimit();
+generateExam();
 });
 </script>
 </body>

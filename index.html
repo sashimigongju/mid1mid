@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동아(윤정미) 중1 5·6과 단어시험지</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"Malgun Gothic","맑은 고딕",sans-serif;color:#111;background:#f3f4f6}
+body{margin:0;background:#f3f4f6}
+button,input,select{font:inherit}
+.screen{max-width:1120px;margin:0 auto;padding:22px 18px}
+.screen h1{margin:0 0 7px;font-size:23px}
+.screen p{margin:5px 0;color:#4b5563;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:14px;margin-top:15px}
+.control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.control select,.control input{height:38px;min-width:170px;border:1px solid #9ca3af;border-radius:6px;padding:6px 9px;background:#fff}
+.control input{min-width:90px;width:90px}
+.control select:disabled{background:#e5e7eb;color:#6b7280}
+.btn{height:38px;border:0;border-radius:6px;padding:0 15px;cursor:pointer;font-weight:700;background:#1d4ed8;color:#fff}
+.btn.secondary{background:#374151}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{min-height:24px;margin:10px 0;font-weight:700;color:#166534}
+.error{color:#b91c1c!important}
+.hint{font-size:13px!important;color:#4b5563}
+.print-area{display:block}
+.print-page{position:relative;width:210mm;min-height:297mm;margin:12mm auto;background:#fff;padding:6mm 7mm 5mm;box-shadow:0 2px 10px rgba(0,0,0,.12);break-after:page;page-break-after:always}
+.print-page:last-child{break-after:auto;page-break-after:auto}
+.sheet-header{position:relative;border-bottom:1px solid #777;padding-bottom:1.5mm;margin-bottom:2mm;min-height:12mm}
+.sheet-title{font-size:12pt;font-weight:800;letter-spacing:.01em;line-height:1.1;padding-right:62mm;white-space:nowrap}
+.sheet-subtitle{font-size:7pt;color:#444;margin-top:.7mm;line-height:1.15}
+.student-info{position:absolute;right:0;top:0;display:flex;gap:2.5mm;align-items:center;font-size:7pt;white-space:nowrap}
+.student-info label{display:flex;align-items:center;gap:.7mm}
+.student-info input{width:22mm;height:5.5mm;border:1px solid #777;border-radius:1mm;padding:.3mm .8mm;background:#fff}
+.question-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6mm;align-items:start}
+.question-grid:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #777;transform:translateX(-3mm);pointer-events:none}
+.q-column{min-width:0}
+.q-row{display:grid;grid-template-columns:7mm minmax(0,1fr) 23mm;min-height:9mm;border:1px solid #777;border-bottom:0;align-items:stretch;background:#fff}
+.q-column .q-row:last-child{border-bottom:1px solid #777}
+.q-no{display:flex;align-items:center;justify-content:center;border-right:1px solid #777;font-size:8.5pt;font-weight:700;padding:1mm .5mm}
+.q-prompt{display:flex;align-items:center;padding:1.1mm 1.3mm;font-size:8.2pt;line-height:1.18;overflow-wrap:anywhere;word-break:break-word}
+.q-answer-space{border-left:1px solid #777;background:#fff}
+.answer-page .q-row{grid-template-columns:7mm minmax(0,1fr);min-height:7.2mm}
+.answer-page .q-prompt{font-size:8.8pt;font-weight:700;line-height:1.15}
+.page-note{font-size:6.7pt;color:#555;margin-top:1.8mm;text-align:right}
+.empty{padding:25mm 10mm;text-align:center;color:#6b7280;border:1px dashed #9ca3af}
+@page{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}
+  .screen{display:none!important}
+  .print-page{margin:0;box-shadow:none}
+  .student-info input{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media screen and (max-width:900px){
+  .print-page{transform-origin:top center;transform:scale(.82);margin-bottom:-48mm}
+}
+@media screen and (max-width:620px){
+  .controls{display:block}
+  .control{margin-bottom:10px}
+  .control select,.control input{width:100%}
+  .btn{width:100%;margin-top:8px}
+  .print-page{transform:scale(.48);margin-bottom:-150mm}
+}
+</style>
+</head>
+<body>
+<section class="screen">
+  <h1>동아(윤정미) 중1 5·6과 단어시험지</h1>
+  <p>교과서 어휘와 필수 단어 영영풀이를 이용해 시험지와 정답지를 만듭니다.</p>
+  <div class="controls">
+    <label class="control">과 선택
+      <select id="lesson">
+        <option value="5">5과</option>
+        <option value="6">6과</option>
+        <option value="all">5·6과 전체</option>
+      </select>
+    </label>
+    <label class="control">출제 범위
+      <select id="pool">
+        <option value="all">1+3 전체</option>
+        <option value="vocab">1. 교과서 어휘 목록</option>
+        <option value="defs">3. 필수 단어 영영풀이</option>
+      </select>
+    </label>
+    <label class="control">교과서 어휘 방향
+      <select id="direction">
+        <option value="en-ko">영어 → 한국어 뜻</option>
+        <option value="ko-en">한국어 뜻 → 영어</option>
+      </select>
+    </label>
+    <label class="control">출제 방식
+      <select id="mode">
+        <option value="sequential">자료 순서대로</option>
+        <option value="random">랜덤</option>
+      </select>
+    </label>
+    <label class="control">문항 수
+      <input id="count" type="number" min="1" value="50">
+    </label>
+    <button class="btn" type="button" id="generateBtn">시험지 만들기</button>
+    <button class="btn secondary" type="button" id="printBtn" disabled>시험지 + 정답지 인쇄</button>
+    <button class="btn secondary" type="button" id="resetBtn">초기화</button>
+  </div>
+  <div id="status" class="status" aria-live="polite">준비 중입니다.</div>
+  <p class="hint">교과서 어휘는 선택한 방향으로 출제되고, 영영풀이는 항상 영영풀이를 보고 영어 단어를 쓰는 방식입니다. 긴 시험은 인쇄용 여러 페이지로 자동 분할됩니다.</p>
+</section>
+<section id="printArea" class="print-area">
+  <div id="examPages"></div>
+  <div id="answerPages"></div>
+</section>
+<script>
+// 동아(윤정미) 중1 5과·6과 단어 Raw
+// 형식: 영어단어|한국어 뜻 또는 영영풀이|구분
+// VOCAB = 교과서 어휘 목록, DEFS = 필수 단어 영영풀이
+// 원자료에서 반복된 항목은 서로 다른 출제 항목으로 보존함.
+var VOCAB5_RAW = `must|~해야 한다|대화문
+may|~해도 되다|대화문
+on the phone|전화로|대화문
+terribly|몹시, 대단히|대화문
+turn ~ off|~을 끄다|대화문
+text|문자를 보내다|대화문
+touch|만지다|대화문
+golden|황금빛의|대화문
+anything|아무것도|대화문
+run|달리다|대화문
+sign|표지판|대화문
+inside|~안에; 안으로|대화문
+take|가지고 가다|대화문
+bring|가져오다|대화문
+only|오직|대화문
+bottled|병에 담은|대화문
+sunflower|해바라기|대화문
+favorite|가장 좋아하는|대화문
+painting|그림|대화문
+take a picture|사진을 찍다|대화문
+flash|(카메라) 플래시|대화문
+a little|조금|대화문
+use|사용하다|대화문
+damage|훼손하다|대화문
+move on to ~|~로 옮기다|대화문
+someone|누군가|본문
+throw|던지다|본문
+eyewitness|목격자|본문
+following|다음, 아래|본문
+find|발견하다, 찾다|본문
+criminal|범인, 범죄자|본문
+visitor|방문객|본문
+turn around|뒤돌아보다|본문
+see|보다|본문
+old|나이가 많은|본문
+stand|서 있다|본문
+in front of ~|~ 앞에|본문
+wheelchair|휠체어|본문
+about|대략, -쯤; ~에 대해|본문
+tall|키가 큰; 키가 ~인|본문
+than|~보다|본문
+janitor|청소부, 관리인|본문
+gray|회색의; 회색|본문
+run away|도망가다|본문
+fall off ~|~에서 떨어지다|본문
+wig|가발|본문
+run after ~|~을 뒤쫓다|본문
+catch|(누군가를) 붙잡다|본문
+fast|빠른|본문
+in fact|사실은|본문
+young|젊은, 어린|본문
+long|(길이가) 긴|본문
+brown|갈색의; 갈색|본문
+guard|경비원|본문
+crime|범죄|본문
+scene|(특히 좋지 못한 일이 일어난) 현장|본문
+piece|조각|본문
+all over|곳곳에|본문
+near|~에서 가까이|본문
+next to ~|~ 옆에|본문
+bakery|빵집|본문
+owner|주인|본문
+come in|들어오다|본문
+speak|말하다|본문
+Spanish|스페인어|본문
+understand|이해하다|본문
+a lot of|많은|본문
+different|다양한|본문
+want|원하다|본문
+small|(크기 등이) 작은|본문
+sell|팔다|본문
+remember|기억하다|본문
+clearly|명확하게|본문
+information|정보|본문
+suspect|용의자|본문
+height|키|본문
+language|언어|본문
+green|초록색|본문
+short|(길이·거리가) 짧은|본문`;
+
+var DEFS5_RAW = `turn ~ off|to stop the flow of electricity, gas, water, etc. by moving a switch, button, etc.|대화문
+touch|to put your hand or another part of your body onto somebody or something|대화문
+sign|a piece of paper, metal, or wood with words or pictures that give information or warnings to people|대화문
+bring|to come with something or someone to a place|대화문
+bottled|contained, stored, or sold in bottles|대화문
+damage|to have a bad or harmful effect on something or somebody|대화문
+throw|to send something from your hand through the air by moving your hand or arm quickly|본문
+eyewitness|a person who saw a crime or an accident|본문
+criminal|a person who breaks the law by doing something wrong, like stealing, or hurting others|본문
+visitor|someone who is visiting a person or place|본문
+wheelchair|a special chair with wheels for people who can't walk|본문
+janitor|a person who cleans and takes care of a building|본문
+run away|to leave somebody or a place secretly and suddenly|본문
+fall off ~|to drop to the ground from a high object|본문
+wig|artificial hair that you wear on your head|본문
+run after ~|to chase someone or something that is moving away from you|본문
+catch|to capture someone or something after chasing them|본문
+fast|able to move quickly|본문
+guard|a person who protects a person or place from danger or attack|본문
+crime|an action that the law does not allow|본문
+scene|the place where something happens, especially something bad|본문
+bakery|a shop that sells bread, cakes, etc.|본문
+owner|someone who owns something|본문
+speak|to talk to someone about something|본문
+sell|to give something to someone in exchange for money|본문
+remember|to bring something to mind or think of it again|본문
+information|facts about a situation, person, event, etc.|본문
+suspect|a person who may commit a crime|본문
+height|the length of a person or thing from the bottom to the top|본문
+language|the system of communication in speech and writing that people of a particular country or area use|본문`;
+
+var VOCAB6_RAW = `air conditioner|에어컨|대화문
+right away|즉시, 곧바로|대화문
+single-use|일회용의|대화문
+forget|~을 잊다|대화문
+turn ~ off|~을 끄다, 잠그다|대화문
+forgetful|잘 잊는|대화문
+carry|운반하다|대화문
+else|다른, 그 밖의|대화문
+favor|부탁, 청, 호의|대화문
+fix|고치다|대화문
+plog|플로깅하다|대화문
+member|회원, 구성원|대화문
+mean|의미하다|대화문
+pick ~ up|~을 줍다|대화문
+at the same time|동시에|대화문
+interested|관심이 있는, 흥미를 가진|대화문
+by the way|그런데|대화문
+zero|0의, 제로의|본문
+waste|쓰레기|본문
+earth|지구|본문
+challenge|도전|본문
+produce|생산하다|본문
+lots of|많은|본문
+sick|아픈, 병든|본문
+save|구하다|본문
+join|참여하다|본문
+share|공유하다|본문
+story|이야기|본문
+reduce|줄이다|본문
+birthday|생일|본문
+eat out|외식하다|본문
+leftover|남은 음식|본문
+bring|가져오다|본문
+out of ~|~로, ~를 이용해서|본문
+make A out of B|B로 A를 만들다|본문
+find|찾다|본문
+on the Internet|인터넷으로|본문
+FYI(For Your Information)|참고로|본문
+reuse|재사용하다|본문
+tear|찢다|본문
+think|생각하다|본문
+learn|배우다|본문
+important|중요한|본문
+living|생활|본문
+decide|결심하다, 결정하다|본문
+fix|고치다, 수선하다|본문
+be good at ~|~을 잘하다|본문
+sew|바느질하다|본문
+look|~처럼 보이다|본문
+perfect|완벽한|본문
+guess|추측하다|본문
+right|괜찮은, 좋은|본문
+single-use|일회용의|본문
+plastic|플라스틱|본문
+often|종종|본문
+delivery|배달|본문
+instead|대신에|본문
+favorite|가장 좋아하는|본문
+restaurant|식당, 레스토랑|본문
+reusable|재사용할 수 있는|본문
+container|용기, 그릇|본문
+pick ~ up|~을 찾아오다|본문
+hear|~라는 것을 듣다|본문
+never|결코[한 번도] ~않다|본문
+go away|없어지다|본문
+completely|완전히|본문
+feel|~한 기분이 들다|본문
+recycle|재활용하다|본문
+take A to B|A를 B로 데려가다|본문
+glass|유리|본문
+bottle|병|본문
+machine|기계|본문
+near|~ 근처에, ~ 가까이에|본문
+put A into B|A를 B에 넣다|본문
+one by one|하나씩, 차례로|본문
+in return|대가로, 답례로|본문
+like|~처럼, ~와 같이|본문
+cool|멋있는|본문`;
+
+var DEFS6_RAW = `forget|to not remember something, especially because your mind is not thinking about it at the moment|대화문
+forgetful|often unable to remember things|대화문
+carry|to take something from one place to another|대화문
+favor|something you do to help someone|대화문
+fix|to make something broken work again|대화문
+plog|to jog while picking up trash from the ground in order to help the environment|대화문
+mean|to have a particular meaning; to show or explain something|대화문
+zero|showing no amount or none of something; having a value of 0|본문
+waste|things that you throw away because you don't need them|본문
+challenge|a difficult task or problem that you try to do|본문
+produce|to make or grow something|본문
+save|to keep someone or something safe|본문
+share|to let someone else have or use part of something that is yours|본문
+reduce|to make something smaller in number or amount|본문
+eat out|to have a meal at a restaurant instead of at home|본문
+leftover|food that remains after a meal and is saved to eat later|본문
+reuse|to use something again|본문
+tear|to pull something into pieces|본문
+decide|to make a choice about something after thinking carefully|본문
+sew|to join pieces of cloth with a needle and thread|본문
+delivery|the act of bringing goods to a place|본문
+instead|in place of something or someone else; as another option|본문
+reusable|something that can be used again|본문
+container|something that holds things inside|본문
+completely|in every way|본문
+recycle|to make something new from something that was used before|본문
+go away|to disappear or stop being present|본문
+recycle|to change old things so they can be used again|본문
+machine|a piece of equipment with moving parts that does work|본문
+one by one|separately one after the other|본문
+in return|as a response, exchange, or reward for something|본문`;
+
+function parseRows(raw, kind, lesson){
+  return raw.trim().split(/\r?\n/).filter(function(line){
+    return line.trim() !== "";
+  }).map(function(line, index){
+    var parts=line.split("|");
+    if(parts.length < 3) return null;
+    var word=(parts.shift() || "").trim();
+    var group=(parts.pop() || "").trim();
+    var value=parts.join("|").trim();
+    return {
+      id:String(lesson)+"-"+kind+"-"+index,
+      lesson:String(lesson),
+      kind:kind,
+      word:word,
+      meaning:kind === "vocab" ? value : "",
+      definition:kind === "defs" ? value : "",
+      group:group
+    };
+  }).filter(function(item){return item !== null;});
+}
+
+var DATA={
+  "5":{
+    vocab:parseRows(VOCAB5_RAW,"vocab",5),
+    defs:parseRows(DEFS5_RAW,"defs",5)
+  },
+  "6":{
+    vocab:parseRows(VOCAB6_RAW,"vocab",6),
+    defs:parseRows(DEFS6_RAW,"defs",6)
+  }
+};
+
+var CURRENT=[];
+
+function esc(value){
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function selectedLessonKeys(){
+  var value=document.getElementById("lesson").value;
+  return value === "all" ? ["5","6"] : [value];
+}
+
+function lessonLabel(){
+  var value=document.getElementById("lesson").value;
+  return value === "all" ? "5·6과" : value+"과";
+}
+
+function selectedData(){
+  var keys=selectedLessonKeys();
+  var result={vocab:[],defs:[]};
+  keys.forEach(function(key){
+    if(DATA[key]){
+      result.vocab=result.vocab.concat(DATA[key].vocab);
+      result.defs=result.defs.concat(DATA[key].defs);
+    }
+  });
+  return result;
+}
+
+function poolItems(){
+  var data=selectedData();
+  var value=document.getElementById("pool").value;
+  if(value === "vocab") return data.vocab.slice();
+  if(value === "defs") return data.defs.slice();
+  return data.vocab.concat(data.defs);
+}
+
+function shuffle(items){
+  var a=items.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var temp=a[i];
+    a[i]=a[j];
+    a[j]=temp;
+  }
+  return a;
+}
+
+function updatePoolLabels(data){
+  var pool=document.getElementById("pool");
+  pool.options[0].textContent="1+3 전체 ("+(data.vocab.length+data.defs.length)+"개)";
+  pool.options[1].textContent="1. 교과서 어휘 목록 ("+data.vocab.length+"개)";
+  pool.options[2].textContent="3. 필수 단어 영영풀이 ("+data.defs.length+"개)";
+}
+
+function updateDirectionState(){
+  var direction=document.getElementById("direction");
+  direction.disabled=document.getElementById("pool").value === "defs";
+}
+
+function updateLimit(){
+  var data=selectedData();
+  var list=poolItems();
+  var input=document.getElementById("count");
+  input.max=list.length;
+  if(Number(input.value)>list.length) input.value=list.length;
+  if(!Number(input.value) || Number(input.value)<1){
+    input.value=list.length ? Math.min(50,list.length) : 1;
+  }
+  updatePoolLabels(data);
+  updateDirectionState();
+  document.getElementById("status").textContent=lessonLabel()+" 현재 출제 가능 문항: "+list.length+"개";
+}
+
+function questionPrompt(item){
+  if(item.kind === "defs") return item.definition;
+  return document.getElementById("direction").value === "en-ko" ? item.word : item.meaning;
+}
+
+function questionAnswer(item){
+  if(item.kind === "defs") return item.word;
+  return document.getElementById("direction").value === "en-ko" ? item.meaning : item.word;
+}
+
+function splitColumns(items){
+  var middle=Math.ceil(items.length/2);
+  return [items.slice(0,middle),items.slice(middle)];
+}
+
+function makeRows(items, answerMode){
+  if(!items.length) return '<div class="empty">출제할 자료가 없습니다.</div>';
+  var html="";
+  items.forEach(function(item,index){
+    var text=answerMode ? item.answer : item.prompt;
+    if(answerMode){
+      html += '<div class="q-row"><div class="q-no">'+esc(item.number || index+1)+'</div><div class="q-prompt">'+esc(text)+'</div></div>';
+    }else{
+      html += '<div class="q-row"><div class="q-no">'+esc(item.number || index+1)+'</div><div class="q-prompt">'+esc(text)+'</div><div class="q-answer-space" aria-label="답안 공간"></div></div>';
+    }
+  });
+  return html;
+}
+
+function twoDigits(number){
+  return number < 10 ? "0"+number : String(number);
+}
+
+function todayString(){
+  var date=new Date();
+  return date.getFullYear()+". "+twoDigits(date.getMonth()+1)+". "+twoDigits(date.getDate())+".";
+}
+
+function renderChunk(container, title, subtitle, items, answerMode, pageNumber, totalPages){
+  var columns=splitColumns(items);
+  var page=document.createElement("div");
+  page.className="print-page"+(answerMode ? " answer-page" : "");
+  var info=answerMode ? "" : '<div class="student-info"><label>이름 <input type="text" aria-label="이름"></label><label>날짜 <input type="text" value="'+todayString()+'" aria-label="날짜"></label></div>';
+  page.innerHTML = '<div class="sheet-header">'
+    + '<div class="sheet-title">'+esc(title)+'</div>'
+    + '<div class="sheet-subtitle">'+esc(subtitle)+'</div>'
+    + info
+    + '</div>'
+    + '<div class="question-grid"><div class="q-column">'+makeRows(columns[0],answerMode)+'</div><div class="q-column">'+makeRows(columns[1],answerMode)+'</div></div>'
+    + '<div class="page-note">동아(윤정미) 중1 '+esc(lessonLabel())+' · '+pageNumber+'/'+totalPages+'</div>';
+  container.appendChild(page);
+}
+
+function renderPages(items, answerMode){
+  var container=document.getElementById(answerMode ? "answerPages" : "examPages");
+  container.innerHTML="";
+  var perPage=answerMode ? 60 : 40;
+  var chunks=[];
+  for(var i=0;i<items.length;i+=perPage){
+    chunks.push(items.slice(i,i+perPage));
+  }
+  if(!chunks.length) chunks=[[]];
+  var pool=document.getElementById("pool");
+  var direction=document.getElementById("direction");
+  var poolText=pool.options[pool.selectedIndex].text;
+  var directionText=direction.disabled ? "영영풀이 → 영어" : direction.options[direction.selectedIndex].text;
+  chunks.forEach(function(chunk,index){
+    var title=answerMode ? "정답지" : "동아(윤정미) 중1 "+lessonLabel()+" 단어시험지";
+    var subtitle=answerMode ? "시험지와 같은 순서 · 총 "+items.length+"문항" : poolText+" · "+directionText;
+    renderChunk(container,title,subtitle,chunk,answerMode,index+1,chunks.length);
+  });
+}
+
+function generateExam(){
+  try{
+    var list=poolItems();
+    var mode=document.getElementById("mode").value;
+    var wanted=parseInt(document.getElementById("count").value,10);
+    if(!isFinite(wanted) || wanted<1) wanted=1;
+    if(wanted>list.length) wanted=list.length;
+    document.getElementById("count").value=wanted;
+    var chosen=mode === "random" ? shuffle(list).slice(0,wanted) : list.slice(0,wanted);
+    CURRENT=chosen.map(function(item,index){
+      var copy={};
+      Object.keys(item).forEach(function(key){copy[key]=item[key];});
+      copy.number=index+1;
+      copy.prompt=questionPrompt(item);
+      copy.answer=questionAnswer(item);
+      return copy;
+    });
+    document.title="동아(윤정미) 중1 "+lessonLabel()+" 단어시험지";
+    renderPages(CURRENT,false);
+    renderPages(CURRENT,true);
+    document.getElementById("printBtn").disabled=!CURRENT.length;
+    var status=document.getElementById("status");
+    status.className="status";
+    status.textContent=lessonLabel()+" 시험지와 정답지가 생성되었습니다. "+CURRENT.length+"문항";
+  }catch(error){
+    var statusBox=document.getElementById("status");
+    statusBox.className="status error";
+    statusBox.textContent="생성 오류: "+error.message;
+  }
+}
+
+function printAll(){
+  if(!CURRENT.length) generateExam();
+  window.print();
+}
+
+function resetExam(){
+  document.getElementById("lesson").value="5";
+  document.getElementById("pool").value="all";
+  document.getElementById("direction").value="en-ko";
+  document.getElementById("mode").value="sequential";
+  document.getElementById("count").value="50";
+  updateLimit();
+  generateExam();
+}
+
+document.getElementById("lesson").addEventListener("change",function(){updateLimit();generateExam();});
+document.getElementById("pool").addEventListener("change",function(){updateLimit();generateExam();});
+document.getElementById("direction").addEventListener("change",generateExam);
+document.getElementById("generateBtn").addEventListener("click",generateExam);
+document.getElementById("printBtn").addEventListener("click",printAll);
+document.getElementById("resetBtn").addEventListener("click",resetExam);
+window.onerror=function(message,source,line){
+  var box=document.getElementById("status");
+  if(box){
+    box.textContent="오류가 발생했습니다: "+message+" (줄 "+line+")";
+    box.className="status error";
+  }
+};
+
+updateLimit();
+generateExam();
+</script>
+</body>
+</html>
